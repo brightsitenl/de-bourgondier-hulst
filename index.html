@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Bourgondiër Hulst — Restaurant · Bowling · Familie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --burgundy: #6B1E30;
+      --burgundy-dark: #4A1220;
+      --gold: #C9A44A;
+      --cream: #F7F2E8;
+      --off-white: #FDF9F2;
+      --green: #2A4A2A;
+      --text-dark: #1C1C1C;
+      --text-mid: #4A3A30;
+    }
+
+    body { font-family: 'Lato', sans-serif; background: var(--off-white); color: var(--text-dark); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(28, 12, 18, 0.92); backdrop-filter: blur(8px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between; height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--cream); font-size: 0.85rem; text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--burgundy-dark);
+      padding: 0.5rem 1.4rem; border-radius: 2px; text-decoration: none;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #e0b55a; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--burgundy-dark) 0%, var(--burgundy) 45%, #8B2A3E 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 5% 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(201,164,74,0.12)'/%3E%3C/svg%3E");
+      opacity: 0.6;
+    }
+    .hero-badge {
+      display: inline-block; margin-bottom: 1.5rem;
+      border: 1px solid rgba(201,164,74,0.5); color: var(--gold);
+      padding: 0.4rem 1.5rem; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; border-radius: 1px;
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      color: var(--cream); line-height: 1.1; margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(247,242,232,0.8);
+      max-width: 560px; line-height: 1.8; margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+    .btn-primary {
+      background: var(--gold); color: var(--burgundy-dark);
+      padding: 0.9rem 2.5rem; text-decoration: none; font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #e0b55a; }
+    .btn-outline {
+      border: 2px solid rgba(247,242,232,0.5); color: var(--cream);
+      padding: 0.9rem 2.5rem; text-decoration: none; font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px; transition: border-color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--cream); }
+
+    /* FEATURES */
+    .features {
+      background: var(--cream); padding: 5rem 5%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;
+    }
+    .feature {
+      text-align: center; padding: 2.5rem 1.5rem;
+      background: white; border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(107,30,48,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(107,30,48,0.14); }
+    .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .feature h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      color: var(--burgundy); margin-bottom: 0.6rem;
+    }
+    .feature p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* STORY */
+    .story {
+      padding: 6rem 5%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .story-img {
+      background: linear-gradient(135deg, var(--burgundy) 0%, #9B3A50 100%);
+      border-radius: 4px; min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .story-img-text {
+      font-family: 'Playfair Display', serif; font-size: 5rem; color: rgba(255,255,255,0.15);
+      font-weight: 700; line-height: 1;
+    }
+    .story-img-label {
+      position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+      background: rgba(201,164,74,0.9); padding: 1rem 1.5rem; border-radius: 2px;
+      color: var(--burgundy-dark); font-weight: 700; font-size: 0.9rem;
+    }
+    .story-content .section-tag {
+      display: inline-block; color: var(--gold); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .story-content h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--burgundy-dark); line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .story-content p { color: var(--text-mid); line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+    .story-stats { display: flex; gap: 2rem; margin-top: 2rem; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--burgundy); font-weight: 700; }
+    .stat-label { font-size: 0.75rem; color: var(--text-mid); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* MENU */
+    .menu-section {
+      background: var(--burgundy-dark); padding: 6rem 5%;
+    }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header .section-tag {
+      display: inline-block; color: var(--gold); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--cream); line-height: 1.2;
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .menu-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(201,164,74,0.2);
+      border-radius: 4px; padding: 2rem; transition: background 0.2s;
+    }
+    .menu-card:hover { background: rgba(255,255,255,0.1); }
+    .menu-card h3 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .menu-card p { color: rgba(247,242,232,0.7); font-size: 0.88rem; line-height: 1.7; }
+    .menu-card .price { color: var(--gold); font-weight: 700; margin-top: 0.8rem; font-size: 1rem; }
+
+    /* BOWLING */
+    .bowling {
+      background: var(--green); padding: 5rem 5%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .bowling-content .section-tag {
+      display: inline-block; color: var(--gold); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .bowling-content h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--cream); line-height: 1.2; margin-bottom: 1.2rem;
+    }
+    .bowling-content p { color: rgba(247,242,232,0.8); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+    .bowling-img {
+      background: linear-gradient(135deg, #1A3A1A 0%, #2A5A2A 100%);
+      min-height: 360px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bowling-emoji { font-size: 5rem; }
+
+    /* ZEELAND */
+    .zeeland {
+      background: var(--cream); padding: 5rem 5%; text-align: center;
+    }
+    .zeeland .section-tag {
+      display: inline-block; color: var(--burgundy); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .zeeland h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--burgundy-dark); margin-bottom: 1.5rem;
+    }
+    .zeeland p { max-width: 600px; margin: 0 auto 2rem; color: var(--text-mid); line-height: 1.8; }
+    .specialty-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; max-width: 900px; margin: 0 auto;
+    }
+    .specialty {
+      background: white; border-radius: 4px; padding: 2rem;
+      box-shadow: 0 2px 12px rgba(107,30,48,0.08);
+      border-top: 3px solid var(--gold);
+    }
+    .specialty-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .specialty h4 { font-family: 'Playfair Display', serif; color: var(--burgundy); margin-bottom: 0.4rem; }
+    .specialty p { font-size: 0.85rem; color: var(--text-mid); }
+
+    /* CONTACT */
+    .contact {
+      background: var(--burgundy-dark); padding: 5rem 5%;
+    }
+    .contact .section-header .section-tag { color: var(--gold); }
+    .contact .section-header h2 { color: var(--cream); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .contact-item { padding: 2rem; }
+    .contact-item h4 { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .contact-item p { color: rgba(247,242,232,0.85); line-height: 1.8; font-size: 0.95rem; }
+    .contact-item a { color: var(--gold); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      background: #0D0508; padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { color: rgba(247,242,232,0.4); font-size: 0.8rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1rem; }
+
+    @media (max-width: 768px) {
+      .story, .bowling { grid-template-columns: 1fr; gap: 2.5rem; }
+      .story-img, .bowling-img { min-height: 260px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">De Bourgondiër</div>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#bowling">Bowling</a>
+    <a href="#zeeland">Specialiteiten</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Reserveer</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">Hulst · Zeeuws-Vlaanderen</div>
+  <h1>Smullen, Spelen<br>& <em>Vieren</em></h1>
+  <p>Dé uitvalsbasis voor een complete dag uit in de vestingstad Hulst. Gezellig eten, bowlen, spelen — voor het hele gezin.</p>
+  <div class="hero-buttons">
+    <a href="#menu" class="btn-primary">Bekijk het menu</a>
+    <a href="#bowling" class="btn-outline">Bowling reserveren</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <div class="feature-icon">🍽️</div>
+    <h3>Restaurant</h3>
+    <p>À la carte en grilltafel — vers, regionaal en met echte Zeeuwse smaak op het bord.</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🎳</div>
+    <h3>10 Bowlingbanen</h3>
+    <p>Luxe bowlingcenter direct naast het restaurant. Ideaal voor verjaardagen, uitjes en teambuilding.</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🧒</div>
+    <h3>Speeltuin</h3>
+    <p>Indoor en outdoor speelparadijs — ouders eten rustig, kinderen vermaken zich kostelijk.</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">🎉</div>
+    <h3>Feesten & Events</h3>
+    <p>Verjaardagen, bedrijfsuitjes, communies — wij regelen het complete pakket.</p>
+  </div>
+</section>
+
+<section id="over" style="background: var(--off-white); padding: 6rem 5%;">
+  <div class="story">
+    <div class="story-img">
+      <div class="story-img-text">1994</div>
+      <div class="story-img-label">Al decennia de huiskamer van Zeeuws-Vlaanderen</div>
+    </div>
+    <div class="story-content">
+      <span class="section-tag">Ons Verhaal</span>
+      <h2>Hartelijk welkom in de vestingstad Hulst</h2>
+      <p>Hulst is uniek — de enige volledig bewaarde vestingstad van Zeeuws-Vlaanderen, omgeven door middeleeuwse wallen en grachten. En middenin dat bijzondere decor vind je De Bourgondiër.</p>
+      <p>We zijn meer dan een restaurant. We zijn de plek waar families samenkomen, waar verjaardag en doordeweeks avondeten gelijk waardevol zijn. Goed eten, bowlen, spelen — zonder gedoe.</p>
+      <p>Op de grilltafel bak je je eigen steak precies zoals jij dat wil. Of kies je de Zeeuwse mosselen — vers, lokaal en onweerstaanbaar.</p>
+      <div class="story-stats">
+        <div class="stat">
+          <div class="stat-num">8.2</div>
+          <div class="stat-label">Beoordeling</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">953</div>
+          <div class="stat-label">Recensies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Bowlingbanen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="section-header">
+    <span class="section-tag">Onze Keuken</span>
+    <h2>Verse smaken,<br>iedere dag anders</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <h3>🦪 Zeeuwse Mosselen</h3>
+      <p>Rechtstreeks van de Zeeuwse kust — gestoomd met witte wijn, look en verse kruiden. Een ware klassieker.</p>
+      <div class="price">Vanaf €18,50</div>
+    </div>
+    <div class="menu-card">
+      <h3>🥩 Grilltafel</h3>
+      <p>Bak je eigen steak, spareribs of kip op de hete steen. Inclusief saladebar en verse sauzen.</p>
+      <div class="price">Vanaf €22,50 p.p.</div>
+    </div>
+    <div class="menu-card">
+      <h3>🥞 Pannenkoekmenu</h3>
+      <p>Dikke, luchtige pannenkoeken — zoet of hartig. Met appel en suiker, of met spek en kaas.</p>
+      <div class="price">Vanaf €10,50</div>
+    </div>
+    <div class="menu-card">
+      <h3>🥗 Salade & Lunch</h3>
+      <p>Verse maaltijdsalades, tosti's, soep van de dag en huisgemaakte quiches. Ideaal voor een middagpauze.</p>
+      <div class="price">Vanaf €9,50</div>
+    </div>
+    <div class="menu-card">
+      <h3>🍕 Kindermenu</h3>
+      <p>Speciaal voor onze kleine gasten: mini-pizza, kipnuggets of pannenkoekenbordje — altijd met een dessertje.</p>
+      <div class="price">Vanaf €8,50</div>
+    </div>
+    <div class="menu-card">
+      <h3>🍷 Kleine Kaart</h3>
+      <p>Proef de Bourgondische keuken met bitterballen, garnaalcocktail, ribjes en andere huisgemaakte hapjes.</p>
+      <div class="price">Vanaf €5,00</div>
+    </div>
+  </div>
+</section>
+
+<section id="bowling" style="background: var(--off-white); padding: 6rem 5%;">
+  <div class="bowling" style="max-width: 1200px; margin: 0 auto;">
+    <div class="bowling-content" style="color: var(--text-dark);">
+      <span class="section-tag" style="color: var(--burgundy);">Meer dan eten</span>
+      <h2 style="color: var(--burgundy-dark);">10 luxe bowlingbanen<br>direct naast het restaurant</h2>
+      <p style="color: var(--text-mid);">Na het eten direct doorlopen naar de bowlingbaan — dat is het gemak van De Bourgondiër. Reserveer een baan voor het hele gezin, een groep vrienden of een bedrijfsuitje.</p>
+      <p style="color: var(--text-mid);">We hebben ook poolbiljart, retro scooters en andere spellen voor een complete middag of avond uit. Alles onder één dak, zonder gedoe.</p>
+      <a href="#contact" class="btn-primary" style="display: inline-block; margin-top: 1.5rem;">Baan reserveren</a>
+    </div>
+    <div class="bowling-img" style="background: linear-gradient(135deg, var(--burgundy) 0%, #9B3A50 100%); border-radius: 4px; min-height: 360px; display: flex; align-items: center; justify-content: center; font-size: 5rem;">
+      🎳
+    </div>
+  </div>
+</section>
+
+<section id="zeeland" class="zeeland">
+  <span class="section-tag">Smaak van de Streek</span>
+  <h2>Zeeuws genieten — puur & vers</h2>
+  <p>Hulst ligt midden in Zeeuws-Vlaanderen, een regio met unieke producten. Die trots proef je op ons bord.</p>
+  <div class="specialty-grid">
+    <div class="specialty">
+      <div class="specialty-icon">🦪</div>
+      <h4>Zeeuwse Mosselen</h4>
+      <p>Vers uit de Oosterschelde — de beste van het seizoen.</p>
+    </div>
+    <div class="specialty">
+      <div class="specialty-icon">🧀</div>
+      <h4>Zeeuws Spek</h4>
+      <p>Traditioneel gerookt, perfect op pannenkoek of kaasplank.</p>
+    </div>
+    <div class="specialty">
+      <div class="specialty-icon">🍺</div>
+      <h4>Zeeuwse Bieren</h4>
+      <p>Regionale brouwerijen op de tap en in de fles.</p>
+    </div>
+    <div class="specialty">
+      <div class="specialty-icon">🎂</div>
+      <h4>Huisgemaakte Desserts</h4>
+      <p>Verse vlaai, panna cotta en seizoenstartjes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="section-header">
+    <span class="section-tag">Vind ons</span>
+    <h2>Reserveer je tafel of baan</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <h4>📍 Adres</h4>
+      <p>Tolweg 109<br>4561 RL Hulst<br>Zeeuws-Vlaanderen</p>
+    </div>
+    <div class="contact-item">
+      <h4>📞 Bellen</h4>
+      <p><a href="tel:01147601700">0114 – 760 170</a></p>
+      <p style="font-size:0.82rem; margin-top:0.4rem; opacity:0.6;">Dagelijks bereikbaar</p>
+    </div>
+    <div class="contact-item">
+      <h4>✉️ E-mail</h4>
+      <p><a href="mailto:info@debourgondierhulst.nl">info@debourgondierhulst.nl</a></p>
+    </div>
+    <div class="contact-item">
+      <h4>🕐 Openingstijden</h4>
+      <p>Dagelijks<br>11:30 – 22:00</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">De Bourgondiër</div>
+  <p>Tolweg 109, 4561 RL Hulst &nbsp;·&nbsp; 0114 – 760 170</p>
+  <p style="color: rgba(201,164,74,0.4); font-size:0.7rem;">Conceptsite door BrightSite.nl</p>
+</footer>
+
+</body>
+</html>
